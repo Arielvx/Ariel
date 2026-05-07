@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anomali Joki Game Pro</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:rgba(15,23,42,.96);
+    backdrop-filter:blur(12px);
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#38bdf8;
+    letter-spacing:2px;
+}
+
+.nav-menu{
+    display:flex;
+    gap:28px;
+    align-items:center;
+}
+
+.nav-menu a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    position:relative;
+    transition:.3s;
+}
+
+.nav-menu a:hover{
+    color:#38bdf8;
+}
+
+.nav-menu a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-7px;
+    width:0%;
+    height:2px;
+    background:#38bdf8;
+    transition:.3s;
+}
+
+.nav-menu a:hover::after{
+    width:100%;
+}
+
+/* ================= LOGO KERANJANG ================= */
+
+.cart-nav{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#1e293b;
+    padding:10px 18px;
+    border-radius:50px;
+    transition:.3s;
+}
+
+.cart-nav:hover{
+    background:#273449;
+    transform:translateY(-2px);
+}
+
+.cart-logo{
+    font-size:20px;
+}
+
+#cartCount{
+    background:#38bdf8;
+    color:white;
+    min-width:24px;
+    height:24px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:bold;
+    padding:4px;
+}
+
+/* ================= AKUN ================= */
+
+.account-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.profile-box{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:#1e293b;
+    padding:10px 16px;
+    border-radius:50px;
+}
+
+.profile-box img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #38bdf8;
+}
+
+.profile-info{
+    display:flex;
+    flex-direction:column;
+}
+
+.profile-info h3{
+    font-size:14px;
+}
+
+.profile-info span{
+    font-size:11px;
+    color:#38bdf8;
+}
+
+#logoutBtn{
+    width:auto;
+    padding:10px 18px;
+    border:none;
+    border-radius:50px;
+    background:crimson;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* ================= HOME ================= */
+
+#home{
+    padding:40px 20px;
+}
+
+.banner-home{
+    position:relative;
+    width:100%;
+    height:430px;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 0 30px rgba(0,0,0,.4);
+}
+
+.banner-home img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(35%);
+}
+
+.banner-overlay{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    width:90%;
+}
+
+.banner-overlay h1{
+    font-size:60px;
+    margin-bottom:15px;
+    text-shadow:0 0 20px black;
+}
+
+.banner-overlay p{
+    font-size:20px;
+    color:#e2e8f0;
+    margin-bottom:30px;
+}
+
+.home-btn{
+    display:inline-block;
+    padding:14px 30px;
+    background:#38bdf8;
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.home-btn:hover{
+    background:#0ea5e9;
+    transform:scale(1.05);
+}
+
+/* ================= SECTION ================= */
+
+section{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+section h2{
+    margin-bottom:25px;
+    font-size:35px;
+}
+
+/* ================= GAME CARD ================= */
+
+.game-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:20px;
+}
+
+.game-card{
+    background:#1e293b;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.3s;
+    box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+.game-card:hover{
+    transform:translateY(-6px);
+}
+
+.game-card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+
+.game-content{
+    padding:18px;
+}
+
+.game-content h3{
+    margin-bottom:10px;
+}
+
+.game-content p{
+    color:#cbd5e1;
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+/* ================= FORM ================= */
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:6px;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+/* ================= BUTTON ================= */
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+/* ================= POPUP ================= */
+
+.cart-popup{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:350px;
+    background:#111827;
+    padding:20px;
+    border-radius:20px;
+    z-index:9999;
+    box-shadow:0 0 30px rgba(0,0,0,.5);
+}
+
+.cart-popup h3{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.cart-popup ul{
+    list-style:none;
+    max-height:180px;
+    overflow:auto;
+}
+
+.cart-popup li{
+    background:#1e293b;
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+.close-btn{
+    position:absolute;
+    top:12px;
+    right:15px;
+    cursor:pointer;
+    color:#aaa;
+    font-size:18px;
+}
+
+.close-btn:hover{
+    color:white;
+}
+
+.success-check{
+    font-size:70px;
+    color:limegreen;
+    text-align:center;
+}
+
+#paymentTimer{
+    text-align:center;
+    color:#f87171;
+    margin:15px 0;
+    font-weight:bold;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111827;
+    color:#94a3b8;
+    margin-top:40px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+nav{
+    flex-direction:column;
+    gap:20px;
+}
+
+.nav-menu{
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.account-box{
+    flex-direction:column;
+}
+
+.banner-overlay h1{
+    font-size:35px;
+}
+
+.banner-overlay p{
+    font-size:15px;
+}
+
+.banner-home{
+    height:300px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+<div class="logo">
+ANOMALI JOKI
+</div>
+
+<div class="nav-menu">
+
+<a href="#home">Home</a>
+<a href="#harga">Harga</a>
+<a href="#order">Order</a>
+<a href="#kontak">Kontak</a>
+
+<a href="javascript:void(0)"
+onclick="togglePaymentInfo()">
+Pembayaran
+</a>
+
+<a href="javascript:void(0)"
+onclick="toggleCart()"
+class="cart-nav">
+
+<span class="cart-logo">
+🛒
+</span>
+
+Keranjang
+
+<span id="cartCount">
+0
+</span>
+
+</a>
+
+</div>
+
+<div class="account-box">
+
+<div class="profile-box">
+
+<img src="https://i.imgur.com/ZdJSK3Y.png">
+
+<div class="profile-info">
+
+<h3 id="profileName">
+Guest
+</h3>
+
+<span>
+Premium Member
+</span>
+
+</div>
+
+</div>
+
+<button id="logoutBtn"
+onclick="logout()">
+Logout
+</button>
+
+</div>
+
+</nav>
+
+<!-- ================= HOME ================= -->
+
+<section id="home">
+
+<div class="banner-home">
+
+<img src="https://i.supaimg.com/4834d93f-1630-4822-b748-ee29ce6a75c8/d3c2f2ce-c62f-40f7-ab19-3831e7eab218.jpg">
+
+<div class="banner-overlay">
+
+<h1>
+ANOMALI JOKI GAME PRO
+</h1>
+
+<p>
+Push Rank Cepat • Aman • Murah • Trusted
+</p>
+
+<a href="#harga"
+class="home-btn">
+Order Sekarang
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= HARGA ================= -->
+
+<section id="harga">
+
+<h2>Daftar Harga</h2>
+
+<div class="game-grid">
+
+<div class="game-card">
+
+<img src="https://i.supaimg.com/4834d93f-1630-4822-b748-ee29ce6a75c8/e4a13893-c5c7-4e63-8930-0a161cfb5c9a.jpg">
+
+<div class="game-content">
+
+<h3>Mobile Legends</h3>
+
+<p>
+Epic → Legend : Rp 50.000
+</p>
+
+<button onclick=
+"tambahKeranjang('Mobile Legends - Epic ke Legend',50000)">
++ Keranjang
+</button>
+
+</div>
+</div>
+
+<div class="game-card">
+
+<img src="https://i.supaimg.com/4834d93f-1630-4822-b748-ee29ce6a75c8/6e64008d-b32a-4180-8e1a-9e74c9bdf613.jpg">
+
+<div class="game-content">
+
+<h3>Free Fire</h3>
+
+<p>
+Gold → Diamond : Rp 40.000
+</p>
+
+<button onclick=
+"tambahKeranjang('Free Fire - Gold ke Diamond',40000)">
++ Keranjang
+</button>
+
+</div>
+</div>
+
+<div class="game-card">
+
+<img src="https://i.supaimg.com/4834d93f-1630-4822-b748-ee29ce6a75c8/49436f4e-c5a2-40df-98fb-5e8c103a72a9.jpg">
+
+<div class="game-content">
+
+<h3>PUBG Mobile</h3>
+
+<p>
+Gold → Crown : Rp 70.000
+</p>
+
+<button onclick=
+"tambahKeranjang('PUBG Mobile - Gold ke Crown',70000)">
++ Keranjang
+</button>
+
+</div>
+</div>
+
+<div class="game-card">
+
+<img src="https://i.supaimg.com/4834d93f-1630-4822-b748-ee29ce6a75c8/01cc0266-3d6f-493d-a5b7-235c35120148.jpg">
+
+<div class="game-content">
+
+<h3>Talking Tom</h3>
+
+<p>
+Level 1 → 20 : Rp 25.000
+</p>
+
+<button onclick=
+"tambahKeranjang('Talking Tom - Level 1 ke 20',25000)">
++ Keranjang
+</button>
+
+</div>
+</div>
+
+<div class="game-card">
+
+<img src="https://i.supaimg.com/4834d93f-1630-4822-b748-ee29ce6a75c8/69e6d5df-072c-4cca-a549-b67bcc9d1e8e.jpg">
+
+<div class="game-content">
+
+<h3>Subway Surfers</h3>
+
+<p>
+Score 0 → 5 Juta : Rp 30.000
+</p>
+
+<button onclick=
+"tambahKeranjang('Subway Surfers - 0 ke 5 Juta',30000)">
++ Keranjang
+</button>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= ORDER ================= -->
+
+<section id="order">
+
+<h2>Form Order</h2>
+
+<div class="card">
+
+<label>Nama Lengkap</label>
+<input type="text"
+id="nama"
+placeholder="Masukkan nama">
+
+<label>Pilih Game</label>
+
+<select id="game">
+
+<option value="">
+Pilih Game
+</option>
+
+<option>
+Mobile Legends
+</option>
+
+<option>
+Free Fire
+</option>
+
+<option>
+PUBG Mobile
+</option>
+
+<option>
+Talking Tom
+</option>
+
+<option>
+Subway Surfers
+</option>
+
+</select>
+
+<label>Rank Saat Ini</label>
+
+<input type="text"
+id="rankAwal"
+placeholder="Contoh: Epic">
+
+<label>Rank Tujuan</label>
+
+<input type="text"
+id="rankTujuan"
+placeholder="Contoh: Mythic">
+
+<label>ID Game</label>
+
+<input type="text"
+id="idGame"
+placeholder="Masukkan ID Game">
+
+<label>Nomor WhatsApp</label>
+
+<input type="text"
+id="wa"
+placeholder="08xxxxxxxxxx">
+
+<button onclick=
+"alert('Tambahkan layanan ke keranjang terlebih dahulu')">
+Order Sekarang
+</button>
+
+</div>
+
+</section>
+
+<!-- ================= KONTAK ================= -->
+
+<section id="kontak">
+
+<h2>Kontak</h2>
+
+<div class="card">
+
+<p>📞 WhatsApp : +62812-7331-9311</p>
+<br>
+
+<p>📧 Email : rudiansya105@gmail.com</p>
+<br>
+
+<p>📍 Instagram : @arielvx_</p>
+
+</div>
+
+</section>
+
+<!-- ================= KERANJANG ================= -->
+
+<div id="cartPopup"
+class="cart-popup">
+
+<span class="close-btn"
+onclick="closePopup('cartPopup')">
+✖
+</span>
+
+<h3>
+🛒 Keranjang
+</h3>
+
+<ul id="cartList"></ul>
+
+<p id="cartTotal"></p>
+
+<button onclick="lanjutPembayaran()">
+Lanjut Pembayaran
+</button>
+
+</div>
+
+<!-- ================= PAYMENT INFO ================= -->
+
+<div id="paymentInfoPopup"
+class="cart-popup">
+
+<span class="close-btn"
+onclick="closePopup('paymentInfoPopup')">
+✖
+</span>
+
+<h3>
+💳 Metode Pembayaran
+</h3>
+
+<div class="card">
+
+<p>🟦 DANA</p>
+<b>081273319311</b>
+
+<hr><br>
+
+<p>🟪 OVO</p>
+<b>081273319311</b>
+
+<hr><br>
+
+<p>🟩 GoPay</p>
+<b>081273319311</b>
+
+<hr><br>
+
+<p>📷 QRIS</p>
+<b>Scan QR Admin</b>
+
+</div>
+
+</div>
+
+<!-- ================= PAYMENT ================= -->
+
+<div id="paymentPopup"
+class="cart-popup">
+
+<span class="close-btn"
+onclick="closePopup('paymentPopup')">
+✖
+</span>
+
+<h3>
+💳 Pembayaran
+</h3>
+
+<select id="paymentMethod">
+
+<option>
+DANA - 081273319311
+</option>
+
+<option>
+OVO - 081273319311
+</option>
+
+<option>
+GoPay - 081273319311
+</option>
+
+<option>
+QRIS All Payment
+</option>
+
+</select>
+
+<p id="paymentTimer">
+Waktu pembayaran: 01:30
+</p>
+
+<button onclick="bayarSekarang()">
+Bayar Sekarang
+</button>
+
+</div>
+
+<!-- ================= SUCCESS ================= -->
+
+<div id="successPopup"
+class="cart-popup">
+
+<span class="close-btn"
+onclick="closePopup('successPopup')">
+✖
+</span>
+
+<div class="success-check">
+✔
+</div>
+
+<h3 style="text-align:center;">
+Pembayaran Berhasil
+</h3>
+
+<p style="text-align:center;">
+Pesanan sedang diproses admin
+</p>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+© 2026 Anomali Joki Game Pro
+</footer>
+
+<script>
+
+// ================= LOGIN =================
+
+window.onload = function(){
+
+let user =
+localStorage.getItem("loggedUser");
+
+if(user){
+
+document.getElementById("profileName")
+.innerText = user;
+
+}
+
+};
+
+function logout(){
+
+localStorage.removeItem("loggedUser");
+
+document.getElementById("profileName")
+.innerText = "Guest";
+
+alert("Berhasil Logout");
+
+}
+
+// ================= KERANJANG =================
+
+let keranjang = [];
+
+function tambahKeranjang(nama,harga){
+
+keranjang.push({
+nama,
+harga
+});
+
+updateCart();
+
+alert("Berhasil ditambahkan ke keranjang");
+
+}
+
+function updateCart(){
+
+document.getElementById("cartCount")
+.innerText = keranjang.length;
+
+let list =
+document.getElementById("cartList");
+
+let total = 0;
+
+list.innerHTML = "";
+
+keranjang.forEach(item => {
+
+total += item.harga;
+
+let li =
+document.createElement("li");
+
+li.innerHTML =
+`
+<b>${item.nama}</b>
+<br>
+Rp ${item.harga.toLocaleString()}
+`;
+
+list.appendChild(li);
+
+});
+
+document.getElementById("cartTotal")
+.innerHTML =
+"<br><b>Total : Rp " +
+total.toLocaleString() +
+"</b>";
+
+}
+
+function toggleCart(){
+
+let popup =
+document.getElementById("cartPopup");
+
+popup.style.display =
+popup.style.display === "block"
+? "none"
+: "block";
+
+}
+
+// ================= PAYMENT INFO =================
+
+function togglePaymentInfo(){
+
+let popup =
+document.getElementById("paymentInfoPopup");
+
+popup.style.display =
+popup.style.display === "block"
+? "none"
+: "block";
+
+}
+
+// ================= CLOSE =================
+
+function closePopup(id){
+
+document.getElementById(id)
+.style.display = "none";
+
+}
+
+// ================= CHECKOUT =================
+
+let waktu = 90;
+let timer;
+
+function lanjutPembayaran(){
+
+let nama =
+document.getElementById("nama").value;
+
+let game =
+document.getElementById("game").value;
+
+let rankAwal =
+document.getElementById("rankAwal").value;
+
+let rankTujuan =
+document.getElementById("rankTujuan").value;
+
+let idGame =
+document.getElementById("idGame").value;
+
+let wa =
+document.getElementById("wa").value;
+
+if(
+!nama ||
+!game ||
+!rankAwal ||
+!rankTujuan ||
+!idGame ||
+!wa
+){
+
+alert("Lengkapi form order terlebih dahulu");
+
+return;
+
+}
+
+if(keranjang.length === 0){
+
+alert("Keranjang kosong");
+
+return;
+
+}
+
+closePopup("cartPopup");
+
+document.getElementById("paymentPopup")
+.style.display = "block";
+
+clearInterval(timer);
+
+waktu = 90;
+
+timer = setInterval(() => {
+
+let menit =
+Math.floor(waktu / 60);
+
+let detik =
+waktu % 60;
+
+menit =
+menit < 10
+? "0" + menit
+: menit;
+
+detik =
+detik < 10
+? "0" + detik
+: detik;
+
+document.getElementById("paymentTimer")
+.innerText =
+"Waktu pembayaran: " +
+menit + ":" + detik;
+
+waktu--;
+
+if(waktu < 0){
+
+clearInterval(timer);
+
+document.getElementById("paymentTimer")
+.innerText =
+"⏰ Waktu pembayaran habis";
+
+}
+
+},1000);
+
+}
+
+// ================= BAYAR =================
+
+function bayarSekarang(){
+
+clearInterval(timer);
+
+closePopup("paymentPopup");
+
+document.getElementById("successPopup")
+.style.display = "block";
+
+let metode =
+document.getElementById("paymentMethod")
+.value;
+
+let nomorAdmin =
+"6281273319311";
+
+let pesan =
+`Halo admin, saya sudah melakukan pembayaran.
+
+Metode Pembayaran:
+${metode}
+
+Pesanan:
+`;
+
+keranjang.forEach(item => {
+
+pesan +=
+`\n- ${item.nama} | Rp ${item.harga.toLocaleString()}`;
+
+});
+
+setTimeout(() => {
+
+window.open(
+`https://wa.me/${nomorAdmin}?text=${encodeURIComponent(pesan)}`,
+"_blank"
+);
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
